@@ -14,7 +14,7 @@ function initializeWebring() {
             return;
           }
   
-          fetch("https://umaring.mkr.cx/mari").then(res=>res.json()).then((ring)=>{
+          fetch("https://umaring.github.io/mari.json").then(res=>res.json()).then((ring)=>{
           const prev = ring.prev;
           const next = ring.next;
           document.getElementById("umaring_prev").href = prev.url;
