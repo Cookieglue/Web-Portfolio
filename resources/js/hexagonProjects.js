@@ -16,6 +16,14 @@ var projectHex = document.getElementsByClassName('hexGrow')[0];
 var ctx = canvas.getContext("2d");
 canvas.width = window.innerWidth;
 canvas.height = pageHeight;
+let hexColorLow = getComputedStyle(document.documentElement).getPropertyValue("--sat16").trim();
+let hexColorHigh = getComputedStyle(document.documentElement).getPropertyValue("--sat44").trim();
+
+document.addEventListener("themechange", function() {
+    hexColorLow = getComputedStyle(document.documentElement).getPropertyValue("--sat16").trim();
+    hexColorHigh = getComputedStyle(document.documentElement).getPropertyValue("--sat44").trim();
+    replayOpenAnimation();
+});
 
 let hexSide = canvas.width/40;
 let influenceRadiusSq = Math.pow((6*hexSide),2); // Radius of influence around the mouse
@@ -57,9 +65,7 @@ function setScreen(){
 function drawHexagon(x, y, life) {
     if (life <= 0) return;
     // x, y is center
-    //low: #F8E7CE
-    //hi: #F7B895
-    ctx.strokeStyle = colorInterpolate('#F8EAD3', '#F7B895', life);
+    ctx.strokeStyle = colorInterpolate(hexColorLow, hexColorHigh, life);
     ctx.lineWidth = hexSide/20;
     ctx.beginPath();
     ctx.moveTo(x - hexSide / 2, y + hexSide * 0.866);
@@ -107,7 +113,7 @@ function drawHexGrid(originX, originY) {
         }
     }
     
-    requestAnimationFrame(() => drawHexGrid(originX, originY)); // Call drawHexGrid again for the next frame
+    drawGridFrame = requestAnimationFrame(() => drawHexGrid(originX, originY));
 }
 
 function colorInterpolate(color1, color2, percent) {
@@ -129,9 +135,21 @@ function colorInterpolate(color1, color2, percent) {
     return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
 var wavePos = 0;
+let openAnimationFrame;
+let drawGridFrame;
+
+function replayOpenAnimation(){
+    cancelAnimationFrame(openAnimationFrame);
+    cancelAnimationFrame(drawGridFrame);
+    wavePos = 0;
+    lifeList.forEach(function(column) {
+        column.fill(0);
+    });
+    openAnimation();
+    drawHexGrid(0, 0);
+}
 
 function openAnimation(){
-    setScreen();
     for (var x = 0; x < canvas.width / (1.5 * hexSide); x++) {
         if (lifeList[x] == undefined) {
             lifeList[x] = [];
@@ -153,7 +171,7 @@ function openAnimation(){
     }
     wavePos+= 3/hexSide;
     if(wavePos<20){
-        requestAnimationFrame(() => openAnimation()); // Call drawHexGrid again for the next frame
+        openAnimationFrame = requestAnimationFrame(() => openAnimation());
     }
 }
 openAnimation();

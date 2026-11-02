@@ -16,6 +16,38 @@
     --sat7: #F5895C;
     --boldness: 0.00em;
 }
+:root[data-theme="water"]{
+    --sat1: #FAFAFA;
+    --sat14: #E9F4F9;
+    --sat16: #D8EEF9;
+    --sat18: #C6E8F8;
+    --sat2: #B5E1F7;
+    --sat22: #A2DBF6;
+    --sat24: #8FD5F5;
+    --sat3: #7BCEF4;
+    --sat4: #75C5E9;
+    --sat42: #6FBBDE;
+    --sat44: #69B2D3;
+    --sat5: #64A9C8;
+    --sat6: #5EA0BE;
+    --sat7: #5897B3;
+}
+:root[data-theme="grass"]{
+    --sat1: #FAFAFA;
+    --sat14: #ECF5ED;
+    --sat16: #DEEFDF;
+    --sat18: #D1EAD2;
+    --sat2: #C3E4C5;
+    --sat22: #B5DEB7;
+    --sat24: #A6D9AA;
+    --sat3: #98D39D;
+    --sat4: #91C996;
+    --sat42: #8AC08E;
+    --sat44: #83B687;
+    --sat5: #7CAD80;
+    --sat6: #75A379;
+    --sat7: #6E9A72;
+}
 @font-face {
     font-family: honeycomb;
     src: url(../honeycomb_fontfamily/signika-variablefont.ttf);
@@ -53,7 +85,7 @@ div{
 #header{
     height: 7vh;
     display: grid; 
-    grid-template-columns:  repeat(7, 1fr);
+    grid-template-columns:  repeat(6, 1fr);
     gap: 0em;
     
     padding: 1.5em;
@@ -69,6 +101,12 @@ div{
     border-bottom-color:var(--sat4);
     
     
+}
+:root[data-theme="water"] #header,
+:root[data-theme="grass"] #header{
+    background-color: var(--sat14);
+    border-color: var(--sat14);
+    border-bottom-color: var(--sat4);
 }
 .headerDivs{
     display: flex;
@@ -87,12 +125,19 @@ div{
 
     user-select: none;
 }
+#theme_button{
+    cursor: pointer;
+}
+#theme_button:focus-visible{
+    outline: 2px solid var(--sat7);
+    outline-offset: 2px;
+}
 .headerDivs:hover{
     background-color:var(--sat24) ;
     transform: scale(1.05);
 }
 #contactDiv{
-    grid-column: 6/8;
+    grid-column: 5/7;
     margin: 1em;
     padding: 1em;
 
@@ -123,6 +168,7 @@ canvas{
 }
 #mouse_canvas{
     z-index: 100;
+    pointer-events: none;
 }
 #hex_canvas{
     z-index: -1;
@@ -131,7 +177,7 @@ canvas{
 @media only screen and (max-width: 1200px) {
 
     #header {
-        grid-template-columns: 1.14fr 1.14fr 1.14fr 1.14fr 0 1.14fr 1.14fr;
+        grid-template-columns: repeat(6, 1fr);
     }
 
 }

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="water">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <title>About Mari Braun</title>
     <link rel="stylesheet" type="text/css" href="resources/css/styles.css" />
-    <link rel="stylesheet" type="text/css" href="resources/css/homepage.css" />
+    <link rel="stylesheet" type="text/css" href="resources/css/about.css" />
     <link rel="icon" type="image/x-icon" href="/resources/images/favcon.gif">
 </head>
 <body>
@@ -28,9 +28,9 @@
                 Resume
             </h2>
         </div>
-        <div class = "headerDivs" id = "about_me_button">
-            <h2>
-                About me
+        <div class="headerDivs" id="theme_button" role="button" tabindex="0">
+            <h2 id="theme_label">
+                Theme: Honeybee
             </h2>
         </div>
 
@@ -42,40 +42,93 @@
             <a href = 'mailto:maribraun04@gmail.com'>
                 <img src="resources/images/gmail.webp" class="icon">
             </a>
-            <a href = 'https://www.linkedin.com/feed/?trk=guest_homepage-basic_nav-header-signin'>
-                <img src="https://pbs.twimg.com/profile_images/1661161645857710081/6WtDIesg_400x400.png" class="icon">
+            <a href = 'https://www.linkedin.com/in/mari-braun/'>
+                <img src="https://external-content.duckduckgo.com/ip3/www.linkedin.com.ico" class="icon">
             </a>
         </div>
     </div>
 
     
-    <div id = "name_padding">
-       
-        <h1>Mari Braun</h1>
-        <h3>Electrical Engineering Undergrad at UMass Amherst</h3>
-    </div>
-    <div id = "homepagebox">
-        <img src="resources/images/mariMainPage.png" id = "mainImage">
-    </div>
+    <main class="aboutMain">
+        <section class="aboutIntro" id="about-me">
+            <div class="aboutCopy">
+                <p class="aboutEyebrow">Electrical engineering · UMass Amherst</p>
+                <h1>Hi, I’m Mari.</h1>
+                <p class="aboutLead">I love understanding how things work. From designing RF circuitboards, to spending hours weaving magnetic core memory, to reviving hardware from 2004, I'm interested in just about everything!</p>
+                <p>Some of my projects include an eight-bit breadboard CPU, designed a magnetic-core memory module to pair with it, and worked on an X-band reflector array as part of research with Professor Kwon at UMass Amherst.</p>
+                <p>I’m happiest when a project turns an abstract idea into something I can grasp in my hands.</p>
+                <a class="aboutContact" href="mailto:maribraun04@gmail.com">Get in touch!</a>
+            </div>
+            <figure class="aboutPortrait">
+                <img src="resources/images/EMPLOYME.jpeg" alt="Portrait of Mari Braun">
+                <figcaption>Hi there! I'm Mari :D</figcaption>
+            </figure>
+        </section>
 
-    <div id ='web_ring'>
-        <h3>Interested in:</h3>
-        <h4>Digital and analog circuits</h4>
-        <h4>Graphics progamming and game development</h4>
-        <h4>Chemistry and material science</h4>
-        <h3></h3>
+        <section class="aboutSection">
+            <div class="aboutSectionHeading">
+                <p class="aboutEyebrow">What I’m drawn to</p>
+                <h2>Circuits, systems, and experiments</h2>
+            </div>
+            <div class="aboutSectionBody">
+                <p>Digital and analog circuits give me a way to reason about a system from its smallest parts. I’m interested in computer architecture, embedded hardware, and the details that decide whether a design works outside the diagram.</p>
+                <p>My current work ranges from magnetic memory and an eight-bit CPU to an 8 GHz, 32-element patch-antenna reflector. I also enjoy graphics programming and game development, where code becomes something you can see and interact with.</p>
+                <p>Chemistry and materials science are another part of what I like to explore: how a material behaves can be just as interesting as the circuit or structure built from it.</p>
+            </div>
+        </section>
 
-        <script id="umaring_js" src="resources/js/umassRing.js?id=mari&mode=link"></script>
-        <div id="umaring">
-            <a id="umaring_prev"><h4></h4></a>
-            <a href="https://github.com/umaring/umaring">
-                <h4>◄Umass Web Ring►</h4>
-            </a>
-            <a id="umaring_next"><h4></h4></a>
-        </div>
+        <section class="aboutSection aboutProjects">
+            <div class="aboutSectionHeading">
+                <p class="aboutEyebrow">A few things I’ve built</p>
+                <h2>Selected projects</h2>
+            </div>
+            <ul class="aboutProjectList">
+                <li>
+                    <a href="project.html?project=magnetic-core-memory">Magnetic-core memory</a>
+                    <p>A 256-byte, eight-layer module designed for my 8-bit CPU.</p>
+                </li>
+                <li>
+                    <a href="project.html?project=cpu">Eight-bit breadboard CPU</a>
+                    <p>A hands-on computer architecture project built from logic and wiring.</p>
+                </li>
+                <li>
+                    <a href="project.html?project=rf-reflector">X-band RF reflector</a>
+                    <p>A reconfigurable 32-element patch-antenna array developed through UMass research.</p>
+                </li>
+                <li>
+                    <a href="project.html?project=motorola-razr">Motorola Razr experiments</a>
+                    <p>A retrospective on exploring vintage phone and network compatibility.</p>
+                </li>
+            </ul>
+        </section>
 
-        <h3></h3>
-    </div>
+        <section class="aboutSection aboutElsewhere">
+            <div class="aboutSectionHeading">
+                <p class="aboutEyebrow">Away from the workbench</p>
+                <h2>More ways to make and explore</h2>
+            </div>
+            <div class="aboutSectionBody">
+                <p>Beekeeping, woodworking, and hiking all give me a different kind of problem to notice and work through. I like that mix of careful observation, practical decisions, and getting outside.</p>
+                <a href="projects.html">Browse all projects</a>
+            </div>
+        </section>
+
+        <section class="aboutSection aboutRing">
+            <div class="aboutSectionHeading">
+                <p class="aboutEyebrow">Around UMass</p>
+                <h2>UMass Web Ring</h2>
+            </div>
+            <div class="aboutSectionBody">
+                <p>Explore other sites in the UMass community.</p>
+                <script id="umaring_js" src="resources/js/umassRing.js?id=mari&mode=link"></script>
+                <div id="umaring">
+                    <a id="umaring_prev"><h4></h4></a>
+                    <a href="https://github.com/umaring/umaring"><h4>◄Umass Web Ring►</h4></a>
+                    <a id="umaring_next"><h4></h4></a>
+                </div>
+            </div>
+        </section>
+    </main>
 
 
     <script src="resources/js/button.js"></script>

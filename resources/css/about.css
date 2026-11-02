@@ -1,0 +1,144 @@
+.aboutMain{
+    width: min(1120px, calc(100% - 3rem));
+    margin: 3rem auto 5rem;
+}
+.aboutIntro{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+    align-items: center;
+    gap: 3rem;
+    padding: 1.5rem 0 3rem;
+    border-bottom: 4px solid var(--sat4);
+}
+.aboutCopy{
+    display: block;
+}
+.aboutEyebrow{
+    margin: 0 0 0.75rem;
+    color: var(--sat7);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.aboutIntro h1{
+    margin: 0 0 1rem;
+    font-size: 3rem;
+}
+.aboutLead{
+    max-width: 34ch;
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+    line-height: 1.4;
+}
+.aboutCopy > p:not(.aboutEyebrow, .aboutLead){
+    max-width: 65ch;
+    line-height: 1.65;
+}
+.aboutContact{
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid var(--sat4);
+    font-family: honeycomb;
+    font-weight: 700;
+}
+.aboutPortrait{
+    min-width: 0;
+    max-width: 520px;
+    margin: 0;
+    padding: 1rem;
+    background: var(--sat1);
+    border-bottom: 4px solid var(--sat4);
+}
+.aboutPortrait img{
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 24%;
+}
+.aboutPortrait figcaption{
+    margin-top: 0.5rem;
+    color: #333;
+    font-size: 0.9rem;
+}
+.aboutSection{
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--sat4);
+}
+.aboutSectionHeading h2{
+    margin: 0;
+    font-size: 1.8rem;
+}
+.aboutSectionBody{
+    display: block;
+    line-height: 1.65;
+}
+.aboutSectionBody p:first-child{
+    margin-top: 0;
+}
+.aboutSectionBody a,
+.aboutProjectList a{
+    font-family: honeycomb;
+    font-weight: 700;
+}
+.aboutProjectList{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aboutProjectList li{
+    padding: 0.75rem 0 1rem;
+    border-top: 2px solid var(--sat4);
+}
+.aboutProjectList p{
+    margin: 0.4rem 0 0;
+    line-height: 1.5;
+}
+.aboutElsewhere{
+    border-bottom: 0;
+}
+
+@media only screen and (max-width: 760px){
+    .aboutMain{
+        width: min(100% - 2rem, 600px);
+        margin-top: 1.5rem;
+    }
+    .aboutIntro,
+    .aboutSection{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    .aboutIntro{
+        padding-top: 0.5rem;
+    }
+    .aboutIntro h1{
+        font-size: 2.4rem;
+    }
+    .aboutSection{
+        padding: 1.75rem 0;
+    }
+}
+
+@media only screen and (max-width: 480px){
+    .aboutProjectList{
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    #header #contactDiv{
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+    #header #contactDiv .icon{
+        width: 2rem;
+        height: 2rem;
+        margin: 0.5rem;
+    }
+}

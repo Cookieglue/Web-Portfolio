@@ -3,15 +3,10 @@
     background-size: cover;
 }
 #cpu{
-    background-image: url(../images/cpu.png);
-    background-size: cover;
-}
-#cpu:hover{
-    background-image: url(../images/cpu2.gif);
+    background-image: url(../projects/CPU/cpu_ICON.gif);
 }
 #core{
-    background-image: url(../images/core.jpg);
-    background-size: cover;
+    background-image: url(../projects/MagneticCoreMemory/mcr_ICON.jpeg);
 }
 #shader-toy{
     background-image: url(../images/shaderToy.png);
@@ -29,13 +24,11 @@
     background-size: cover;
 }
 #bees{
-    background-image: url(../images/bees.gif);
-    background-size: cover;
+    background-image: url(../projects/Beekeeping/beesICON.gif);
     background-position: 0 0;
 }
 #woodworking{
-    background-image: url(../images/catBowl.jpg);
-    background-size: cover;
+    background-image: url(../projects/Woodworking/woodworking.jpg);
 }
 #website-code{
     background-image: url(../images/sourcecode.png);
@@ -48,9 +41,8 @@
 #multiply:hover{
     background-image: url(../images/multiply.gif);
 }
-#makerspace{
-    background-image: url(../images/umams.png);
-    background-size: cover;
+#hackumass{
+    background-image: url(../projects/HackUmass/hardwareSorter.jpeg);
 }
 #ac-motor{
     background-image: url(../images/motorKhan.png);
@@ -58,6 +50,37 @@
 }
 #ac-motor:hover{
     background-image: url(../images/motor.gif);
+}
+#rf-reflector{
+    background-image: url(../projects/RF-Reflector/XBand_ICON.png);
+}
+#nixie-clock{
+    background-image: url(../projects/NixieClock/NixieBoostConv.png);
+}
+#rc-plane{
+    background-image: url(../projects/RCPlane/plane.jpeg);
+}
+#home-server{
+    background-image: url(../projects/HomeServer/homeServer_ICON.png);
+}
+#motorola-razr{
+    background-image: url(../projects/MotorollaRazrHacks/razr_ICON.jpeg);
+}
+#hikes{
+    background-image: url(../projects/Hikes/hikes_ICON.jpeg);
+}
+#cpu,
+#core,
+#hackumass,
+#bees,
+#woodworking,
+#rf-reflector,
+#nixie-clock,
+#rc-plane,
+#home-server,
+#motorola-razr,
+#hikes{
+    background-size: cover;
 }
 body::after{
     position:absolute; width:0; height:0; overflow:hidden; z-index:-1;
